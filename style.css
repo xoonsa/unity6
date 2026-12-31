@@ -1,0 +1,100 @@
+@font-face{font-family:"R Sans";src:url(fonts/sans-regular.woff) format("woff");font-weight:400}
+@font-face{font-family:"R Sans";src:url(fonts/sans-bold.woff) format("woff");font-weight:700}
+@font-face{font-family:"R Serif";src:url(fonts/serif-bold.woff) format("woff");font-weight:700}
+:root{--moon:#dce5ee;--ink:#15263a;--deep2:#294563;--soft:#46596e;--fire:#b4480d;--glow:#f0a04a;--rule:#a9bacb}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.85 "R Sans","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--moon);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img,svg,canvas{display:block;width:100%;height:auto}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+h1,h2{font-family:"R Serif","Microsoft JhengHei",serif;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,76px);line-height:1.25}
+h2{font-size:clamp(28px,3.6vw,46px);line-height:1.35;margin-bottom:24px}
+h3{font-size:22px;line-height:1.5;margin:0 0 8px}
+section>h3,#shadow .wrap>h3{margin-top:56px}
+p+p{margin-top:14px}a{color:inherit;text-underline-offset:4px}
+.text{max-width:42em}.text+.text{margin-top:14px}
+code{font-family:Consolas,"R Sans",monospace;font-size:.95em}
+figure{margin-top:28px}figure.nat{max-width:var(--w);margin-inline:auto}
+.hero{padding-top:clamp(36px,6vw,80px)}
+.intro{max-width:42em;margin-top:24px}
+section{padding-top:clamp(72px,9vw,128px)}
+.cols2{margin-top:24px}.cols2>div{max-width:42em}.cols2>*+*{margin-top:24px}
+.cols2>div{max-width:36em}.mid{align-items:center}.mid h3+p+h3{margin-top:24px}
+.note{margin:28px 0;padding:4px 0 4px 18px;border-left:5px solid var(--deep2);max-width:46em}
+figcaption,.cap,.duo p{font-size:15px;line-height:1.7;margin-top:10px;max-width:46em;color:var(--soft)}
+
+.duo>div+div{margin-top:24px}.cap{margin-top:16px}
+.wide p{max-width:42em}
+/* 對比滑桿:沒有 JS 或列印時,兩張並排 */
+.cmp{margin-top:32px}.cmp .pair{display:flex;flex-direction:column;gap:16px}
+.cmp .before{order:-1}.im{position:relative}.im b{position:absolute;top:12px;left:12px;background:#15263ae0;color:#fff;font-size:16px;line-height:1;padding:9px 13px}
+.cmp input,.cmp .bar{display:none}
+.on .pair{display:block;position:relative;overflow:hidden}
+.on .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}.on .after b{left:auto;right:12px}
+.on .bar{display:block;position:absolute;inset:0 auto 0 var(--p,50%);width:4px;margin-left:-2px;background:var(--glow)}
+.on .bar::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--glow);border:4px solid var(--ink)}
+.on input{display:block;position:relative;width:100%;height:36px;margin-top:8px;accent-color:var(--glow);cursor:ew-resize}
+.sim{margin-top:28px}
+figure.cmp.nat{max-width:var(--w)}.sum .cols2+p{margin-top:24px}
+.ctl{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:16px}.ctl p{font-size:15px;line-height:1.7;color:var(--soft);max-width:46em}
+button{flex:none;font:700 17px/1 "R Sans",sans-serif;padding:15px 24px;border:0;background:var(--glow);color:var(--ink);cursor:pointer}button:hover{background:#ffbd74}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;font-weight:700;padding-bottom:12px}
+.chart{margin-top:28px}.chart thead th{font-size:15px;color:var(--soft)}
+.chart td,.chart th{padding:9px 12px 9px 0}.chart tbody th{width:15em;font-weight:400}.chart td{width:36%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart i{display:inline-block;vertical-align:middle;height:24px;width:calc(var(--v)/30*82%);min-width:3px;margin-right:10px;background:#6d87a3}.bad i{background:var(--fire)}.ok i{background:var(--deep2)}.bad th,.ok th{font-weight:700!important}
+.code{margin:24px 0}.code>div+div{margin-top:20px}.code.one{max-width:560px}
+.code p{font-weight:700;margin-bottom:6px}pre{border:1px solid var(--rule);border-left:4px solid var(--deep2);padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.65}
+.more{margin-top:20px}
+.limit{margin-top:24px;padding-left:18px;border-left:5px solid var(--fire);max-width:44em}.limit b{display:block}
+.dia{margin-top:8px}.dia text{font-family:"R Sans","Microsoft JhengHei",sans-serif}
+#shadow figure+.text{margin-top:20px}
+blockquote{margin-top:20px;padding:6px 0 6px 20px;border-left:5px solid var(--fire)}blockquote p{font-size:clamp(20px,2.4vw,28px);margin-top:4px}#ask blockquote+.text{margin-top:24px}
+.plain{padding-left:1.3em;max-width:42em}.plain li+li{margin-top:6px}
+.why{margin-top:24px}.why th,.why td{padding:12px 20px 12px 0;vertical-align:top;border-bottom:1px solid #a9bacb}.why td:nth-child(2){white-space:nowrap;font-weight:700}.why thead th{font-size:15px;color:var(--soft)}
+.steps{list-style:none;padding:0;counter-reset:s;margin-top:28px;max-width:42em}.steps li+li{margin-top:24px}
+.steps li{counter-increment:s;font-size:16px;line-height:1.75}.steps b{display:block;font-size:18px}.steps li::before{content:counter(s);font:700 40px/1.2 "R Serif",serif;color:var(--fire)}
+.time{list-style:none;padding:0;margin-top:40px}.time li{padding-bottom:48px}.time time{display:block;font-weight:700;color:var(--fire);margin-bottom:4px}.time p{max-width:42em}.time figure{margin-top:16px}
+#others article{margin-top:48px}
+footer{padding-block:56px 64px;font-size:15px;color:var(--soft)}
+@media screen and (max-width:760px){body{font-size:16px}
+ .chart thead{display:none}.chart tr{display:block;padding:10px 0}.chart td,.chart tbody th{display:block;width:100%;padding:3px 0}.chart td::before{display:inline-block;width:3.2em;content:"站定"}.chart td:last-child::before{content:"走動"}.chart i{width:calc(var(--v)/30*58%)}
+ .why thead{display:none}.why tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}.why th,.why td{display:block;border:0;padding:0}pre{font-size:13px;padding:14px}.dia{min-width:720px}figure:has(.dia){overflow-x:auto}}
+@page{size:A4;margin:12mm}
+@media print{html,body{background:#fff}body{font-size:10.5pt;line-height:1.65}.wrap{padding-inline:0;max-width:none}h1{font-size:28pt}h2{font-size:19pt;margin-bottom:4mm}h3{font-size:12.5pt}
+ section{padding-top:10mm}section>h3{margin-top:7mm}figure{margin-top:5mm}h2,h3{break-after:avoid}figure,.duo>div,.code>div,blockquote,tr,.steps li,.im{break-inside:avoid}
+ .on .pair{display:flex;overflow:visible}.on .before{position:relative;clip-path:none}.on .after b{right:auto;left:12px}.on .bar,.on input,button{display:none}pre{white-space:pre-wrap;font-size:8.5pt}figcaption,.cap,.duo p{font-size:9pt}.time li{padding-bottom:7mm}.time time{break-after:avoid}.time li:not(:has(figure)){break-inside:avoid}
+ figure img,.cmp canvas{max-height:120mm;width:auto;max-width:100%;margin-inline:auto}.cmp img,.cmp canvas{width:100%;max-height:none}.cmp.nat img{width:auto;max-height:105mm}.cmp.nat .im{width:fit-content;margin-inline:auto}figure.nat img{max-height:105mm}}
+
+#days figure+h3,#days table+h3,#days .row+h3,#days .row+.row{margin-top:48px}#days h3+p+figure,#days p+table{margin-top:20px}
+#days p+h3{margin-top:40px}
+@media print{#days h3+p,#days h3+p+p,#bake h3+p{break-after:avoid}}
+
+/* 圖文並排:圖最寬六成、最高六成視窗,文字在旁邊(拖曳比較圖維持大圖) */
+.kicker{color:var(--fire);font-weight:700;margin-bottom:8px}.sum h3{margin-top:0}.sum .ask-title{font-size:clamp(30px,4.6vw,60px)}.sum .ask-title+h3{margin-bottom:0}
+.row{display:flex;gap:32px;align-items:center;margin-top:40px}.row>div{flex:1;min-width:0}.row.flip{flex-direction:row-reverse}
+.row>figure{flex:0 1 60%;max-width:60%;margin:0}.row>figure img{width:auto;max-width:100%;max-height:60vh;margin-inline:auto}
+section figure:not(.cmp):not(.chart):not(.row>figure),.time figure:not(.cmp):not(.row>figure){display:flex;gap:24px;align-items:center}
+figure:not(.cmp):not(.chart):not(.row>figure)>img{flex:0 1 auto;min-width:0;width:auto;max-width:60%;max-height:60vh}
+figure:not(.cmp):not(.chart):not(.row>figure)>figcaption{flex:1;margin:0;min-width:10em}
+@media screen and (max-width:760px){.row,.row.flip{flex-direction:column;align-items:stretch;gap:16px}.row>figure{max-width:100%}
+ section figure:not(.cmp):not(.chart):not(.row>figure),.time figure:not(.cmp):not(.row>figure){display:block}
+ figure:not(.cmp):not(.chart):not(.row>figure)>img{max-width:100%;margin-inline:auto}figure:not(.cmp):not(.chart):not(.row>figure)>figcaption{margin-top:10px}}
+@media print{.row{gap:6mm;margin-top:6mm;break-inside:avoid}.row>figure img,figure:not(.cmp):not(.chart):not(.row>figure)>img{max-height:80mm;width:auto;max-width:60%}.row>figure img{max-width:100%}}
+#days .row{align-items:flex-start}#days time+.row,#days time+.row+.row{margin-top:8px}
+.sum .ask-title+h3{font-size:28px;margin-top:20px}.sum .cols2 h3{font-size:19px}
+@media screen and (min-width:761px){section figure.nat:not(.cmp):not(.row>figure),.time figure.nat:not(.cmp):not(.row>figure){max-width:none}figure.nat:not(.cmp)>img{max-width:min(60%,var(--w))!important}}
+
+.zoomable{cursor:zoom-in}.zoomable:focus-visible{outline:3px solid #b5532f}
+.zoombar{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.zoombar button{font:inherit;font-size:15px;padding:6px 14px;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor}
+#zoom{margin:auto;padding:0;border:0;max-width:96vw;max-height:92vh;overflow:auto;background:#24272b;cursor:zoom-out}
+#zoom::backdrop{background:#000c}
+#zoom img{display:block;max-width:none}@media(min-width:800px){#zoom img{max-width:94vw}}
+#zoom button{position:sticky;top:0;left:0;display:block;font:700 15px sans-serif;color:#e9e1cf;background:#24272b;border:0;padding:8px 18px;cursor:pointer}
+@media print{#zoom,.zoombar{display:none}}
+
+/* 起源時間線 */
+#origin .time blockquote{margin-top:10px;padding:2px 0 2px 14px;border-left-width:4px;max-width:42em}#origin .time blockquote p{font-size:17px;line-height:1.75;margin:0}
+#origin .row{margin-top:0;align-items:flex-start}#origin .time li{padding-bottom:36px}
+#origin .row>figure.pairimg{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;flex-basis:50%}#origin .pairimg img{flex:1 1 0;min-width:0;width:100%}#origin .pairimg figcaption{width:100%;margin:0}

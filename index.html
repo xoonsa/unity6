@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《灰燭斷印》|期末 AI 作業</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="kicker">期末 AI 作業：透過 AI 解決遊戲引擎應用上的問題</p>
+  <h1>《灰燭斷印》</h1>
+  <p class="intro">用 Unity 6 製作的哥德風「暗黑風動作角色扮演遊戲」（ARPG）。白話說：操作一個角色在地圖上打怪、撿裝備，再把技能和裝備搭配成自己的打法（流派），去挑戰更強的敵人。</p>
+</div></header>
+
+<main>
+<section class="wrap" id="game">
+  <h2>玩家在玩什麼</h2>
+  <div class="row">
+    <div><h3>選職業、配技能</h3><p>七個職業：戰士、射手、法師、聖騎士、刺客、德魯伊、死靈法師。每個職業有 10 個主動技能，每個技能有 3 種變化可以選。</p></div>
+    <figure><img src="img/intro_combat.jpg" alt="法師用火球、射線與寒冰攻擊一群怪物，畫面跳出傷害數字" width="1280" height="720"><figcaption>法師在第三章野外打怪。</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div><h3>撿裝備、做鑲嵌</h3><p>打怪會掉裝備。裝備的孔可以嵌寶石（6 種，各 5 個等級）或鐵印（16 種）；湊出指定的鐵印組合，會多一條隱藏效果，叫「共鳴」，共 6 組。</p></div>
+    <figure><img src="img/intro_gear.jpg" alt="背包畫面，滑鼠停在一頂傳奇頭盔上，顯示它的能力說明" width="1280" height="720"><figcaption>背包與一件傳奇頭盔的說明。</figcaption></figure>
+  </div>
+  <div class="row">
+    <div><h3>長期累積</h3><p>守夜盤和掉落盤是兩個天賦盤，分別加強角色能力和打寶。收集簿記下拿過的傳奇、套裝、鐵印、共鳴和寶石，每一項第一次取得就有永久加成。</p><p>主線共四章；另有一層比一層難的「深淵裂隙」，以及最終首領瓦薩娜。</p></div>
+    <figure><img src="img/intro_book.jpg" alt="收集簿畫面：已收集的裝備顯示圖示，還沒拿到的顯示問號" width="1280" height="720"><figcaption>收集簿：還沒拿到的顯示問號。</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="origin">
+  <h2>專案怎麼開始的</h2>
+  <p class="text">一開始要做的不是遊戲。下面是從 claude.ai 上「遊戲攻略工具的可行性」這段對話整理出的過程；早期多數訊息沒有留下日期，寫「約」的是推定。引言是我當時的訊息，只修正錯字。</p>
+  <ol class="time">
+<li><time>起點</time><div><h3>想做 Excel 式的攻略與計算工具</h3><p>我看到有些玩家用 Excel 寫攻略、算數據，想做一個讓別人寫攻略或教學的工具。AI 評估需求是真的，但通用平台的競爭多、初期很難累積使用者，建議先從單一遊戲的計算器做起。</p><blockquote><p>「我觀察到有些人會使用 Excel 資料表來撰寫遊戲攻略或遊戲計算數據，如果我能開發一款程式，專門給他人做攻略或者教學……有沒有搞頭」</p></blockquote></div></li>
+<li><time>轉向</time><div><h3>放棄工具，改做暗黑類遊戲</h3><p>同類工具已經很成熟（例如 POE 的配置計算器），我決定放棄，改拿暗黑類遊戲練習介面編排，附上 6 張草圖，接著直接要求用 Unity 6 做出試玩版。沒有美術素材，哥德風材質全部用程式畫；AI 當時沒有 Unity，第一版程式還沒編譯過。</p><blockquote><p>「全部幫我弄好，哥德厚重有代入感更好，打算先使用 Unity 6.0 再搞一個 demo 版本，並附上骷髏 or 殭屍小怪」</p></blockquote></div></li>
+<li><time>Unity 原型</time><div><h3>用壓縮檔一版版交付</h3><p>加上俯視角、小地圖、碰撞、三個職業、裝備欄與拖曳換裝、區網連線和天賦盤。做不到寫實立繪時，AI 直接說明限制，改用加上光影的插畫。</p><blockquote><p>「武器既然有劍、弓、法杖，應該讓它們對應近戰跟遠程方式」</p></blockquote></div></li>
+<li><time>玩法加深</time><div><h3>靠實玩回饋一輪輪改</h3><p>加入技能變種、掉落盤、100 件傳奇和深淵。我實際打到深淵 37 層、首領打了 3 分半，AI 用這筆戰績反推傷害，把難度成長改平滑。版本紀錄從 v10 起，較早的是事後整理。</p><blockquote><p>「爽刷意思是只要 1、2 秒可以割好幾群怪」</p></blockquote></div></li>
+<li><time>約 11 月下旬前</time><div><h3>拿掉連線，改做單機</h3><p>連線功能和登入畫面拿掉。當時沒辦法實際玩，AI 用網頁版讓機器人跑了 72 場找缺點：前期太安全、深淵守衛突然變難、撿到的東西多半直接賣掉。</p><blockquote><p>「不要做聯機了，單機遊戲，並且拿掉登入介面，變成開始遊戲」</p></blockquote></div></li>
+<li><time>約 11 月下旬起</time><div><h3>進 Unity 實機、換上 3D 角色</h3><p>角色和動作改用 Mixamo（動作素材網站）的模型，地形加高低差，音效和特效重做；「先播動作、打中那一刻才生效」也是這時改的。之後讓機器人在 Unity 裡大量自動測試，依結果放緩深淵難度。</p><blockquote><p>「這是我把碎顱斬升級為變種一的特效，完全沒有體驗感，可以參考 POE 或 Grim Dawn 那種明顯打擊特效」</p></blockquote></div></li>
+<li><time>內容擴張</time><div><h3>三個職業變成七個</h3><p>每個職業先加技能和終極技能，再新增聖騎士、刺客、德魯伊、死靈法師，以及召喚物、天氣和改版的天賦盤。技能說明也改成一般人讀得懂的寫法。</p><blockquote><p>「聖騎士招式不要跟戰士 90% 相像」</p></blockquote></div></li>
+<li><time>約 12 月初</time><div><div class="row"><div><h3>特效自己畫、模型自己建</h3><p>斬擊、箭矢和法術特效先做預覽再套用。技能用的巨劍與地獄門模型，原本用 AI 生成模型的網站 Tripo，流程不順，改在本機用 Blender 建。</p><blockquote><p>「做得更寫實，無硬邊的揮砍，並且整格範圍都要有特效，但是內圈會淡一點」</p></blockquote></div><figure class="pairimg"><img src="img/early_greatsword.png" alt="早期道具模型預覽：布滿裂紋的巨劍" width="700" height="800"><img src="img/early_hellgate.png" alt="早期道具模型預覽：石塊拼成的地獄門，縫隙透出火光" width="700" height="800"><figcaption>12 月 4 日的兩個模型預覽（不是遊戲畫面）：巨劍與地獄門。</figcaption></figure></div></div></li>
+<li><time>12 月 4 到 5 日</time><div><h3>固定做法，調整平衡</h3><p>要改的事寫進清單檔 nextchange.txt，我說「做修改」AI 就照做。平衡數值集中到一個檔案，用自動跑 14 趟（7 個職業 × 2 種配置）看各職業能通關到第幾層，再把誇張的傷害和血量數字縮小。</p><blockquote><p>「無上限地打深淵，直到死 5 次，看每個職業的極限層數」</p></blockquote></div></li>
+<li><time>12 月 6 到 10 日</time><div><div class="row"><div><h3>介面定案，搬到 Claude Code</h3><p>介面先出幾種風格讓我挑，定案「鍛鐵與燭火」。下一版介面提案的程式寫在雲端工作區、還沒放進專案，就因環境重置而遺失；之後改用 Claude Code 直接修改本機檔案。</p><blockquote><p>「暗黑 RPG 搬到 Claude Code，並先與 Claude 溝通，了解有什麼強力技能，再開始製作遊戲」</p></blockquote></div><figure><img src="img/move_bag.jpg" alt="12 月 10 日的背包面板：身上的裝備、物品格、配裝方案與萃取方塊" width="558" height="784"><figcaption>12 月 10 日搬家時的背包面板截圖。</figcaption></figure></div></div></li>
+  </ol>
+</section>
+
+<section class="wrap" id="did">
+  <h2>我們這次做了什麼</h2>
+  <ul class="plain">
+    <li>解決兩個光影問題：城鎮燈光閃爍、影子太晚出現。</li>
+    <li>城鎮重新建模，角色和怪物換新模型，地圖、介面和圖示重做。</li>
+    <li>重做技能特效、聲音和配樂；找出斜坡上特效被拉長的原因，並做出新做法的示範。</li>
+    <li>寫模擬玩家自動試玩，再把結果整理成網站。</li>
+  </ul>
+  <p class="text more">接下來先講<a href="#flicker">燈光閃爍</a>和<a href="#shadow">影子</a>怎麼用 AI 解決，再說<a href="#bake">光照烘焙</a>，最後是<a href="#days">這幾天的其他工作</a>。前後對比圖中間的直線可以左右拖曳。</p>
+</section>
+
+<section class="wrap sum">
+  <h2 class="ask-title">城鎮的燈一直在跳，<br>影子要走近才出現</h2>
+  <h3>先講結論</h3>
+  <div class="cols2"><div><h3>燈光閃爍</h3><p>固定燈光的計算方式，再把火光起伏調小。站著不動的亮度差從 27.71 降到 1.00。</p></div>
+  <div><h3>影子太晚出現</h3><p>影子距離改為依螢幕比例自動計算。畫面上緣的物件也有影子了。</p></div></div>
+  <p><b>分工：</b>我提出需求、玩遊戲找問題、判斷結果能不能接受；Claude Code 讀專案、查原因、寫 C# 與測試程式。下面的程式碼節錄自專案，由 AI 撰寫；程式裡的部分說明文字是為了讓人看懂而加的。</p>
+</section>
+
+<section class="wrap" id="flicker">
+  <h2>問題一：城鎮燈光莫名閃爍</h2>
+  <h3>遇到什麼</h3>
+  <p class="text">12 月 22 日把城鎮改成冷月光配暖火光之後，整片石板地會突然變亮、變暗，站著不動也一樣。</p>
+  <figure class="cmp" data-cmp style="--p:50%">
+    <div class="pair"><div class="im after"><img src="img/mood_after.jpg" alt="改成冷月光與暖火光之後" width="1098" height="528"><b>改打光後</b></div><div class="im before"><img src="img/mood_before.jpg" alt="改打光之前的城鎮" width="1098" height="528"><b>改打光前</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖曳比較改打光前與改打光後">
+    <figcaption>閃爍從改打光後的版本開始。閃爍發生在連續畫面之間，單張截圖看不出來。</figcaption>
+  </figure>
+
+  <h3>我們做了什麼</h3>
+  <ol class="plain"><li>請 AI 找最近改了什麼，列出兩個可能原因：火光起伏太大、引擎每幀重新挑選要細算的燈。</li><li>寫一支測試程式，四種組合都量一次。</li><li>城鎮的燈一律固定算法，火光起伏從 ±14% 降到 ±5%。</li></ol>
+  <figure class="cmp" data-cmp id="sim">
+    <div class="pair cv"><div class="im after"><canvas width="1200" height="680" aria-label="改後示意：所有燈固定細算"></canvas><b>改後</b></div><div class="im before"><canvas width="1200" height="680" aria-label="改前示意：燈的名額一直互換"></canvas><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖曳比較改前與改後示意">
+    <div class="ctl"><button type="button" id="play">播放示意</button></div>
+    <figcaption>網頁示意，不是遊戲畫面。播放後，改前那一側會輕微明暗跳動。</figcaption>
+  </figure>
+  <div class="code"><div><p>改前</p><pre><code>// TownMood.cs:每盞火每幀換一次亮度
+fires[i].intensity = power[i] *
+  (.86f + .28f * Mathf.PerlinNoise(t * 3.1f, i * 7.3f));
+
+// Player.cs:玩家的火把
+torch.intensity = 2.2f
+  + Mathf.PerlinNoise(Time.time * 6f, 0) * .8f;</code></pre></div>
+  <div><p>改後</p><pre><code>// TownMood.cs:起伏只剩 ±5%,而且變慢
+const float FireAmount = .05f, FireSpeed = 1.1f;
+
+// 城鎮的燈一律逐像素,不再搶名額
+public static void SteadyLights(Transform root) {
+  foreach (var l in
+      root.GetComponentsInChildren&lt;Light&gt;(true))
+    l.renderMode = LightRenderMode.ForcePixel;
+}
+
+// Player.cs:玩家的火把
+torch.renderMode = LightRenderMode.ForcePixel;
+torch.intensity = 2.45f
+  + Mathf.PerlinNoise(Time.time * 1.5f, 0) * .3f;</code></pre></div></div>
+
+  <h3>結果</h3>
+  <figure class="chart"><table><caption>特霍姆鎮，16 盞燈，同一次測試的單幀最大亮度差</caption><thead><tr><th>設定</th><th>站著不動</th><th>走動</th></tr></thead><tbody>
+    <tr class="bad"><th>Auto + 大起伏（改前）</th><td><i style="--v:27.71"></i>27.71</td><td><i style="--v:24.66"></i>24.66</td></tr>
+    <tr><th>Auto + 小起伏</th><td><i style="--v:.6"></i>0.60</td><td><i style="--v:1.56"></i>1.56</td></tr>
+    <tr><th>逐像素 + 大起伏</th><td><i style="--v:2.19"></i>2.19</td><td><i style="--v:2.07"></i>2.07</td></tr>
+    <tr class="ok"><th>逐像素 + 小起伏（改後）</th><td><i style="--v:1"></i>1.00</td><td><i style="--v:1.64"></i>1.64</td></tr></tbody></table>
+    <figcaption>數字是相鄰兩張畫面的最大亮度差（0 到 255），越小代表畫面越不跳。合格標準：站定 2 以下、走動 3 以下。</figcaption></figure>
+  <p class="text more">當時另一座城鎮「淵口祭壇」也會閃，原因不同：地上的符文圈和地面疊在同一個平面。修正位置後，亮度差從 3.07 降到 0.52。</p>
+</section>
+
+<section class="wrap" id="shadow">
+  <h2>問題二：物件要靠近才出現影子</h2>
+  <h3>遇到什麼</h3>
+  <p class="text">在野外走動時，畫面上方的物件沒有影子，角色走近才慢慢浮出來。</p>
+  <figure class="cmp" data-cmp style="--p:30%">
+    <div class="pair"><div class="im after"><img src="img/far_after.jpg" alt="修改後：同一位置，斷牆與石塊在地上有影子" width="640" height="320"><b>改後</b></div><div class="im before"><img src="img/far_before.jpg" alt="修改前：畫面上緣的斷牆與石塊在地上沒有影子" width="640" height="320"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="30" aria-label="拖曳比較改前與改後">
+    <figcaption>畫面最上緣、離鏡頭最遠的地方。改前，斷牆與石塊在地上完全沒有影子。兩張是修好後切回舊設定重拍的。</figcaption>
+  </figure>
+
+  <h3>我們做了什麼</h3>
+  <p class="text">原本影子只畫到離鏡頭 50 公尺，畫面上緣的地面比這更遠。改成依鏡頭和螢幕比例自動算出距離。</p>
+  <div class="code"><div><p>改前</p><pre><code>QualitySettings.shadowDistance = 50f;
+QualitySettings.shadowCascades = 4;</code></pre></div>
+  <div><p>改後</p><pre><code>// ShadowFit.cs:取畫面最遠的地面,再多留 22%
+need = Farthest(cam.transform.rotation,
+    cam.orthographicSize, aspect) * Margin;</code></pre></div></div>
+
+  <h3>結果</h3>
+  <p class="text">16:9 螢幕的影子距離變成 63.9 公尺。測試涵蓋五種螢幕比例、城鎮與野外，全部通過。</p>
+</section>
+
+<section class="wrap" id="ask">
+  <h2>怎麼問 AI</h2>
+  <p class="text">下面是我當時的提問。</p>
+  <blockquote><b>燈光閃爍</b><p>「城鎮燈光會莫名地閃爍」</p></blockquote>
+  <blockquote><b>影子太晚出現</b><p>「為什麼物件都靠近後才有影子？」</p></blockquote>
+  <h3>這次學到的查法</h3>
+  <ul class="plain"><li>先問「最近改了什麼」。</li><li>要求 AI 留一組「壞掉的對照組」，證明測試真的量得到問題。</li><li>同樣的現象可能有不同原因，要逐座城鎮重跑測試。</li></ul>
+</section>
+
+<section class="wrap" id="bake">
+  <h2>光照烘焙</h2>
+  <p class="text">本案沒有用 Light Baking：野外地圖每次隨機產生、會搖曳的火不能烘焙，所以改用即時光源的設定解決。固定城鎮的靜止燈日後可以試。</p>
+  <p class="text more">要做的話是三步（本案未實際操作）：</p>
+  <ol class="plain"><li>不會動的物件勾選 Contribute Global Illumination。</li><li>靜止的燈把 Mode 改成 Baked。</li><li>在 Lighting 視窗按 Generate Lighting。</li></ol>
+  <h3>我們實際做過的貼圖烘焙</h3>
+  <p class="text">在 Blender 把高模的凹凸細節烘焙成貼圖，讓低模使用。這是表面細節，不是場景燈光。</p>
+  <figure class="cmp nat" data-cmp style="--p:50%;--w:800px">
+    <div class="pair"><div class="im after"><img src="img/bake_normal.jpg" alt="低模貼上高模烘出的法線" width="545" height="450"><b>貼上法線</b></div><div class="im before"><img src="img/bake_low.jpg" alt="低模，沒有貼法線" width="545" height="450"><b>沒貼法線</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖曳比較沒貼法線與貼上法線">
+    <figcaption>同一個低模、同一盞燈。</figcaption>
+  </figure>
+  <figure><img src="img/bake_maps.jpg" alt="烘焙出來的法線、AO、曲率貼圖" width="1358" height="334"><figcaption>烘焙出來的法線、環境遮蔽與曲率貼圖。</figcaption></figure>
+</section>
+
+<section class="wrap" id="days">
+  <h2>這幾天我們做了什麼</h2>
+  <p class="text">除了上面兩個光影問題，這幾天遊戲的畫面、聲音和玩法也一起改了很多。做法是同一個循環：我玩過後說哪裡不對或想要什麼，AI 改程式或重做素材、跑測試，我再看一次。</p>
+  <ol class="time">
+<li><time>12 月 10 到 19 日</time><div>
+<div class="row"><div><h3>打好基礎</h3><p>開始用版本控制記錄每一次修改，之後內容和美術一起修。</p></div><figure><img src="img/town_1.jpg" alt="12 月 19 日的遊戲畫面" width="1100" height="619"><figcaption>19 日的遊戲畫面。</figcaption></figure></div>
+</div></li>
+<li><time>12 月 22 日</time><div>
+<h3>城鎮重新建模</h3><p>原本用方塊拼的房子，改成在 Blender 一塊一塊建出來。房屋、城牆、城門和鐘樓都換新，走進屋子時屋頂和擋住視線的牆會淡出。</p><figure class="cmp" data-cmp>
+    <div class="pair"><div class="im after"><img src="img/town_3.jpg" alt="加上材質與燈光的城鎮" width="1098" height="528"><b>材質與燈光</b></div><div class="im before"><img src="img/town_grey.jpg" alt="城鎮灰模" width="1098" height="528"><b>灰模</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖曳比較灰模與材質燈光">
+    <figcaption>先用灰模確認建築大小與街道，再上材質和燈光。</figcaption>
+  </figure><figure><img src="img/forge_in.jpg" alt="鐵匠鋪內部：屋頂和前面的牆淡出，看得到爐火和工作台" width="1200" height="640"><figcaption>走進鐵匠鋪，看得到屋內。</figcaption></figure>
+</div></li>
+<li><time>12 月 23 到 24 日</time><div>
+<div class="row flip"><div><h3>定名《灰燭斷印》</h3><p>遊戲有了正式名稱。畫面下方的血量與魔力改成兩盞提燈，選角畫面改成翻一本帳冊。</p></div><figure><img src="img/ledger.jpg" alt="選角畫面：攤開的帳冊上寫著角色的名字、等級與職業" width="1280" height="720"><figcaption>帳冊選角畫面。</figcaption></figure></div>
+</div></li>
+<li><time>12 月 25 到 26 日</time><div>
+<div class="row"><div><h3>地圖和介面</h3><p>野外的牆和地標換成建好的模型。第一張野外地圖每次重新拼出不同的通道，但大方向不變；地區之間走過去就能到，不用傳送。小地圖重做，另外加了本區大地圖。影子太晚出現的問題也是在這時修好。</p></div><figure><img src="img/lava.jpg" alt="印匠大堂：熔岩旁的石板地與吊架" width="1280" height="640"><figcaption>第二到第四章的九張野外地圖，各自換上自己的地面和牆。</figcaption></figure></div>
+</div></li>
+<li><time>12 月 27 到 28 日</time><div>
+<h3>技能特效和聲音重做</h3><p>特效、光環和聲音先做成網頁讓我看和試聽，挑好的版本才放進遊戲。地圖上的陷阱也在這時拿掉。</p>
+</div></li>
+<li><time>12 月 29 日</time><div>
+<div class="row flip"><div><h3>角色和怪物換新模型</h3><p>七個職業、怪物和首領換上新模型，每個職業有自己的站立、跑步、攻擊和施法動作。</p></div><figure><img src="img/classes.jpg" alt="七個職業的新模型正面" width="1040" height="524"><figcaption>依序是戰士、射手、法師、聖騎士、刺客、德魯伊、死靈法師。</figcaption></figure></div><figure class="nat" style="--w:480px"><img src="img/hellgate.jpg" alt="死靈法師的冥門打開，骷髏湧出" width="480" height="320"><figcaption>死靈法師的大招：冥門升起，骷髏撞開門衝出來。</figcaption></figure><h3>兩個天賦盤換新點法</h3><p>原本點一下就花掉點數，改成先點選、看清楚加成，按確認才花。盤面也重新畫過。</p><figure class="cmp" data-cmp style="--p:50%">
+  <div class="pair"><div class="im after"><img src="img/night_after.jpg" alt="改後" width="1200" height="676"><b>改後</b></div><div class="im before"><img src="img/night_before.jpg" alt="改前" width="1200" height="676"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較守夜盤改前與改後">
+  <figcaption>守夜盤（角色能力）。</figcaption>
+</figure><figure class="cmp" data-cmp style="--p:50%">
+  <div class="pair"><div class="im after"><img src="img/loot_after.jpg" alt="改後" width="1200" height="676"><b>改後</b></div><div class="im before"><img src="img/loot_before.jpg" alt="改前" width="1200" height="676"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較掉落盤改前與改後">
+  <figcaption>掉落盤（打寶加成）。兩張的解鎖進度略有不同。</figcaption>
+</figure><h3>打到怪的聲音分成三類</h3><p>原本每一招打到怪的聲音各自不同。現在近戰和遠程各統一成一組，法術保留各招自己的命中聲。</p><table class="why"><thead><tr><th>攻擊方式</th><th>打到怪時的聲音</th></tr></thead><tbody><tr><th>近戰</th><td>重砍命中的聲音</td></tr><tr><th>遠程</th><td>箭命中的聲音</td></tr><tr><th>法術</th><td>各法術自己的命中聲</td></tr></tbody></table><h3>配樂和音效</h3><p>標題、劇情、五座城鎮、野外和首領都換上新曲子。試聽後我先嫌沒有起伏，後來又嫌太慢，改到第四版才定案。開視窗、撿錢、升級、成就、腳步等聲音也補齊。</p><div class="row"><div><h3>城鎮和第一章的建物</h3><p>第三章的集市重做，民房和攤位分開；第一章野外加入祠堂、墓碑、斷牆等四十多件新模型。</p></div><figure><img src="img/market.jpg" alt="無名集市：雕像廣場周圍是攤棚與民房" width="1280" height="640"><figcaption>重做後的無名集市。</figcaption></figure></div><figure><img src="img/graveyard.jpg" alt="墓地裡的祠堂與墓碑" width="1280" height="640"><figcaption>墓地裡的新祠堂。</figcaption></figure><h3>美術風格排在一起檢查</h3><p>把圖示、介面、角色、特效各排成一張總覽，找出風格不合的地方。深淵裂隙（一層比一層難的挑戰關卡）的六個難度圖示全部重畫，視窗按鈕和格子的亮金框換成鏽黑鐵。</p><figure class="cmp" data-cmp style="--p:50%">
+  <div class="pair"><div class="im after"><img src="img/seals_after.jpg" alt="改後" width="1230" height="160"><b>改後</b></div><div class="im before"><img src="img/seals_before.jpg" alt="改前" width="1230" height="160"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較六個圖示改前與改後">
+  <figcaption>六個深淵裂隙圖示。</figcaption>
+</figure><figure class="cmp nat" data-cmp style="--p:50%;--w:720px">
+  <div class="pair"><div class="im after"><img src="img/frames_after.jpg" alt="改後" width="545" height="400"><b>改後</b></div><div class="im before"><img src="img/frames_before.jpg" alt="改前" width="545" height="400"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較按鈕外框改前與改後">
+  <figcaption>鐵匠視窗的按鈕外框。</figcaption>
+</figure><h3>首領陷進椅子裡</h3><p>程式以為首領正在移動，就切成站姿。新增「坐著」狀態，坐姿也照椅子重做。</p><figure class="cmp" data-cmp style="--p:50%">
+  <div class="pair"><div class="im after"><img src="img/seat_after.jpg" alt="改後" width="1000" height="520"><b>改後</b></div><div class="im before"><img src="img/seat_before.jpg" alt="改前" width="1000" height="520"><b>改前</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較首領坐姿改前與改後">
+  <figcaption>首領瓦薩娜，改後是真的坐在椅子上、被鎖鏈綁著。</figcaption>
+</figure><figure><img src="img/vasana_break.jpg" alt="首領掙斷鎖鏈、起身走到椅子前的連續畫面" width="1520" height="440"><figcaption>進入第二型態時掙斷鎖鏈起身。</figcaption></figure><h3>打起來更順</h3><p>光環和法陣不再像心跳一樣忽大忽小；斬擊特效留在畫面上的問題修好；把怪打飛的效果全部拿掉，連續刷怪時怪不會散開。</p>
+</div></li>
+<li><time>12 月 30 日</time><div>
+<h3>斜坡上的特效被拉長</h3><p>原因是特效的每一個點各自貼著自己腳下的地面高度，遇到高低差，刀光就被拉成一面簾子。新做法：出手的招式整個轉向目標、不貼地；留在地上的效果範圍不變，只跟著地面高度。</p><p>先做成網頁示範確認，目前正在放進遊戲。這次學到：地上的痕跡和空中的招式要用不同的方式處理高低差。</p><figure class="cmp" data-cmp style="--p:50%">
+  <div class="pair"><div class="im after"><img src="img/slope_after.jpg" alt="新做法" width="1154" height="541"><b>新做法</b></div><div class="im before"><img src="img/slope_before.jpg" alt="原做法" width="1154" height="541"><b>原做法</b></div><i class="bar" aria-hidden="true"></i></div>
+  <input type="range" min="0" max="100" value="50" aria-label="拖曳比較原做法與新做法">
+  <figcaption>示範畫面：同一個落差、同一個瞬間。</figcaption>
+</figure><div class="row flip"><div><h3>讓模擬玩家自己玩</h3><p>寫了一個自動操作的程式代替人玩，手速限制得接近真人，遊戲最快開到三倍速。戰士在遊戲時間第 232 分鐘升到 100 級，深淵最深通過第 98 層。這是程式模擬，不是真人成績。</p></div><figure><img src="img/bot_boss.jpg" alt="模擬玩家正在打首領" width="1280" height="720"><figcaption>模擬玩家自己打首領的截圖。</figcaption></figure></div><figure><img src="img/bot_stuck.jpg" alt="模擬玩家停在商店門口" width="1280" height="720"><figcaption>模擬玩家卡在商店的截圖。發現後加上卡住偵測和重新找路。</figcaption></figure><h3>震地猛擊的餘震修回來</h3><p>AI 清掉「像心跳的特效」時，把地面餘震也刪了。這次加回來，並補上測試。</p><figure class="cmp" data-cmp style="--p:50%">
+    <div class="pair"><div class="im after"><img src="img/quake_beat.jpg" alt="石板跳起的瞬間" width="1000" height="560"><b>跳起瞬間</b></div><div class="im before"><img src="img/quake_gap.jpg" alt="石板靜止的瞬間" width="1000" height="560"><b>兩次跳動之間</b></div><i class="bar" aria-hidden="true"></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="拖曳比較兩次跳動之間與跳起瞬間">
+    <figcaption>修好後，地面每 0.5 秒輕跳一次。</figcaption>
+  </figure><div class="row"><div><h3>整理成網站</h3><p>模擬玩家的結果和截圖，整理成一個可以翻看的網頁。</p></div><figure><img src="img/site.jpg" alt="成果網站首頁上方" width="1100" height="338"><figcaption>成果網站首頁。</figcaption></figure></div>
+</div></li>
+  </ol>
+</section>
+
+<section class="wrap" id="review">
+  <h2>檢討</h2>
+  <div class="cols2"><div><h3>AI 做得好的地方</h3><p>能很快讀完大量程式，把「看起來怪」變成可以量的數字。</p></div><div><h3>不能只靠 AI 的地方</h3><p>它看不出畫面哪裡「不舒服」，也可能在測試通過後就認為做完。最後仍要有人實際去玩。</p></div></div>
+</section>
+</main>
+<footer class="wrap"><p>引擎：Unity 6000.4.2f1，內建渲染管線。工具：Claude（早期在聊天裡改遊戲）、Claude Code（程式與測試）、Gemini（部分圖像）、Blender（模型）、Mixamo（早期角色動作）。Unity 操作參考官方手冊 Per-pixel and per-vertex lights、Quality settings、Light modes、Baking lighting。字型：思源黑體、思源宋體，SIL OFL 授權。</p></footer>
+<script src="main.js"></script>
+</body>
+</html>
